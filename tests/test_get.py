@@ -92,3 +92,4 @@ def test_user_status_code(user_id, expected_status):
     )
 
     assert response.status_code == expected_status
+    
