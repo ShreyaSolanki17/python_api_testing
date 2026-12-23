@@ -1,31 +1,30 @@
-
 """Tests for API POST requests."""
 
 import pytest
 from config import BASE_URL
 
-# Positive test: Create a user
-def test_create_user(api_session):
+from test_data.post_data import (
+    CREATE_USER_PAYLOAD,
+    INCOMPLETE_USER_PAYLOADS,
+    INCOMPLETE_USER_PAYLOAD_IDS
+)
 
-    payload = {
-        "name": "Shreya",
-        "job": "QA Engineer"
-    }
+
+def test_create_user(api_session):
 
     response = api_session.post(
         f"{BASE_URL}/users",
-        json=payload,
+        json=CREATE_USER_PAYLOAD,
         timeout=10
     )
 
-    # Validate status code
     assert response.status_code == 201
 
     data = response.json()
 
     # Validate response body
-    assert data["name"] == payload["name"]
-    assert data["job"] == payload["job"]
+    assert data["name"] == CREATE_USER_PAYLOAD["name"]
+    assert data["job"] == CREATE_USER_PAYLOAD["job"]
 
     # Validate generated ID
     assert "id" in data
@@ -38,20 +37,10 @@ def test_create_user(api_session):
     assert data["createdAt"] != ""
 
 
-# Negative / exploratory test cases:
-
 @pytest.mark.parametrize(
     "payload",
-    [
-        {"job": "QA Engineer"},
-        {"name": "Shreya"},
-        {}
-    ],
-    ids=[
-        "missing_name",
-        "missing_job",
-        "empty_payload"
-    ]
+    INCOMPLETE_USER_PAYLOADS,
+    ids=INCOMPLETE_USER_PAYLOAD_IDS
 )
 def test_create_user_incomplete_payload(api_session, payload):
 
@@ -61,5 +50,5 @@ def test_create_user_incomplete_payload(api_session, payload):
         timeout=10
     )
 
-    # Record the observed behavior for investigation.
+    # Record observed behavior for investigation
     assert response.status_code in [201, 400, 422]

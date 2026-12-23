@@ -1,28 +1,27 @@
-
 """Tests for API PATCH requests."""
 
 from config import BASE_URL
 
+from test_data.patch_data import (
+    PARTIAL_UPDATE_JOB_PAYLOAD,
+    PARTIAL_UPDATE_NAME_PAYLOAD
+)
+
 
 def test_partial_update_user(api_session):
 
-    payload = {
-        "job": "Automation Test Engineer"
-    }
-
     response = api_session.patch(
         f"{BASE_URL}/users/2",
-        json=payload,
+        json=PARTIAL_UPDATE_JOB_PAYLOAD,
         timeout=10
     )
 
-    # Validate status code
     assert response.status_code == 200
 
     data = response.json()
 
-    # Validate the updated field
-    assert data["job"] == payload["job"]
+    # Validate updated field
+    assert data["job"] == PARTIAL_UPDATE_JOB_PAYLOAD["job"]
 
     # Validate response structure
     assert "job" in data
@@ -35,23 +34,18 @@ def test_partial_update_user(api_session):
 
 def test_partial_update_user_name(api_session):
 
-    payload = {
-        "name": "Shreya"
-    }
-
     response = api_session.patch(
         f"{BASE_URL}/users/2",
-        json=payload,
+        json=PARTIAL_UPDATE_NAME_PAYLOAD,
         timeout=10
     )
 
-    # Validate status code
     assert response.status_code == 200
 
     data = response.json()
 
-    # Validate the updated field
-    assert data["name"] == payload["name"]
+    # Validate updated field
+    assert data["name"] == PARTIAL_UPDATE_NAME_PAYLOAD["name"]
 
     # Validate update timestamp
     assert "updatedAt" in data

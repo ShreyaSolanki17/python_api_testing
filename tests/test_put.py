@@ -1,32 +1,29 @@
-
 """Tests for API PUT requests."""
 
 from config import BASE_URL
 
+from test_data.put_data import UPDATE_USER_PAYLOAD
+
 
 def test_update_user(api_session):
 
-    payload = {
-        "name": "XYZ",
-        "job": "Senior QA Engineer"
-    }
-
     response = api_session.put(
         f"{BASE_URL}/users/2",
-        json=payload,
+        json=UPDATE_USER_PAYLOAD,
         timeout=10
     )
 
-    # Validate status code
     assert response.status_code == 200
 
     data = response.json()
 
-    # Validate updated values
-    assert data["name"] == payload["name"]
-    assert data["job"] == payload["job"]
+    # Validate updated fields
+    assert data["name"] == UPDATE_USER_PAYLOAD["name"]
+    assert data["job"] == UPDATE_USER_PAYLOAD["job"]
+
+    # Validate response structure
+    assert "updatedAt" in data
 
     # Validate update timestamp
-    assert "updatedAt" in data
     assert isinstance(data["updatedAt"], str)
     assert data["updatedAt"] != ""
