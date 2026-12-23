@@ -1,7 +1,7 @@
 
 """Tests for API PUT requests."""
 
-BASE_URL = "https://reqres.in/api"
+from config import BASE_URL
 
 
 def test_update_user(api_session):

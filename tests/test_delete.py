@@ -1,7 +1,7 @@
 
 """Tests for API DELETE requests."""
 
-BASE_URL = "https://reqres.in/api"
+from config import BASE_URL
 
 
 def test_delete_user(api_session):

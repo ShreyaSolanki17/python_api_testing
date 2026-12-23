@@ -2,9 +2,7 @@
 """Tests for API POST requests."""
 
 import pytest
-
-BASE_URL = "https://reqres.in/api"
-
+from config import BASE_URL
 
 # Positive test: Create a user
 def test_create_user(api_session):

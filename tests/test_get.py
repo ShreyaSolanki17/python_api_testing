@@ -2,9 +2,7 @@
 """Tests for API GET requests."""
 
 import pytest
-
-BASE_URL = "https://reqres.in/api"
-
+from config import BASE_URL
 
 def test_get_users(api_session):
     """Verify that the users list is returned correctly."""
