@@ -1,13 +1,12 @@
-"""Tests for API DELETE requests."""
 
-import requests
+"""Tests for API DELETE requests."""
 
 BASE_URL = "https://reqres.in/api"
 
 
-def test_delete_user():
+def test_delete_user(api_session):
 
-    response = requests.delete(
+    response = api_session.delete(
         f"{BASE_URL}/users/2",
         timeout=10
     )
@@ -19,9 +18,9 @@ def test_delete_user():
     assert response.text == ""
 
 
-def test_delete_another_user():
+def test_delete_another_user(api_session):
 
-    response = requests.delete(
+    response = api_session.delete(
         f"{BASE_URL}/users/5",
         timeout=10
     )

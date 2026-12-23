@@ -1,21 +1,17 @@
-"""Tests for API PUT requests."""
-
 
 """Tests for API PUT requests."""
-
-import requests
 
 BASE_URL = "https://reqres.in/api"
 
 
-def test_update_user():
+def test_update_user(api_session):
 
     payload = {
         "name": "XYZ",
         "job": "Senior QA Engineer"
     }
 
-    response = requests.put(
+    response = api_session.put(
         f"{BASE_URL}/users/2",
         json=payload,
         timeout=10

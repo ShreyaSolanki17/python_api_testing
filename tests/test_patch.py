@@ -1,17 +1,16 @@
-"""Tests for API PATCH requests."""
 
-import requests
+"""Tests for API PATCH requests."""
 
 BASE_URL = "https://reqres.in/api"
 
 
-def test_partial_update_user():
+def test_partial_update_user(api_session):
 
     payload = {
         "job": "Automation Test Engineer"
     }
 
-    response = requests.patch(
+    response = api_session.patch(
         f"{BASE_URL}/users/2",
         json=payload,
         timeout=10
@@ -34,13 +33,13 @@ def test_partial_update_user():
     assert data["updatedAt"] != ""
 
 
-def test_partial_update_user_name():
+def test_partial_update_user_name(api_session):
 
     payload = {
         "name": "Shreya"
     }
 
-    response = requests.patch(
+    response = api_session.patch(
         f"{BASE_URL}/users/2",
         json=payload,
         timeout=10

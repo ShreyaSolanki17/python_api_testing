@@ -1,21 +1,20 @@
 
 """Tests for API POST requests."""
 
-import requests
 import pytest
 
 BASE_URL = "https://reqres.in/api"
 
 
 # Positive test: Create a user
-def test_create_user():
+def test_create_user(api_session):
 
     payload = {
         "name": "Shreya",
         "job": "QA Engineer"
     }
 
-    response = requests.post(
+    response = api_session.post(
         f"{BASE_URL}/users",
         json=payload,
         timeout=10
@@ -42,8 +41,7 @@ def test_create_user():
 
 
 # Negative / exploratory test cases:
-# These are not permanent regression tests until the API's
-# expected validation behavior is confirmed.
+
 @pytest.mark.parametrize(
     "payload",
     [
@@ -57,9 +55,9 @@ def test_create_user():
         "empty_payload"
     ]
 )
-def test_create_user_incomplete_payload(payload):
+def test_create_user_incomplete_payload(api_session, payload):
 
-    response = requests.post(
+    response = api_session.post(
         f"{BASE_URL}/users",
         json=payload,
         timeout=10

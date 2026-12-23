@@ -1,16 +1,15 @@
 
 """Tests for API GET requests."""
 
-import requests
 import pytest
 
 BASE_URL = "https://reqres.in/api"
 
 
-def test_get_users():
+def test_get_users(api_session):
     """Verify that the users list is returned correctly."""
 
-    response = requests.get(
+    response = api_session.get(
         f"{BASE_URL}/users?page=2",
         timeout=10
     )
@@ -31,10 +30,10 @@ def test_get_users():
         assert user["email"].endswith("@reqres.in")
 
 
-def test_get_single_user():
+def test_get_single_user(api_session):
     """Verify individual user details and response structure."""
 
-    response = requests.get(
+    response = api_session.get(
         f"{BASE_URL}/users/2",
         timeout=10
     )
@@ -59,10 +58,10 @@ def test_get_single_user():
     assert isinstance(user["avatar"], str)
 
 
-def test_get_single_user_not_found():
+def test_get_single_user_not_found(api_session):
     """Verify response for a nonexistent user."""
 
-    response = requests.get(
+    response = api_session.get(
         f"{BASE_URL}/users/999",
         timeout=10
     )
@@ -83,10 +82,10 @@ def test_get_single_user_not_found():
         (1000, 404)
     ]
 )
-def test_user_status_code(user_id, expected_status):
+def test_user_status_code(api_session, user_id, expected_status):
     """Verify status codes for valid and invalid user IDs."""
 
-    response = requests.get(
+    response = api_session.get(
         f"{BASE_URL}/users/{user_id}",
         timeout=10
     )
